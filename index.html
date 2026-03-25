@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test</title>
+  <title>BlueWave - デジタルソリューション</title>
   <style>
     * {
       margin: 0;
@@ -11,74 +11,753 @@
       box-sizing: border-box;
     }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0a0a0a;
-      font-family: 'Segoe UI', sans-serif;
+    :root {
+      --blue-dark: #0057b8;
+      --blue-mid: #1a7fe8;
+      --blue-light: #4fa8f5;
+      --blue-pale: #d6eaff;
+      --white: #ffffff;
+      --gray-light: #f0f6ff;
+      --text-dark: #0a2540;
+      --text-mid: #3a5a80;
     }
 
-    .container {
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+    }
+
+    /* ===== ナビゲーション ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      border-bottom: 2px solid var(--blue-pale);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 87, 184, 0.08);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      letter-spacing: 0.05em;
+    }
+
+    .logo span {
+      color: var(--blue-light);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--text-mid);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover {
+      color: var(--blue-dark);
+    }
+
+    /* ===== ヒーローセクション ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, var(--blue-light) 100%);
+      color: var(--white);
+      padding: 6rem 2rem;
       text-align: center;
     }
 
-    h1 {
-      font-size: clamp(2rem, 8vw, 5rem);
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
       font-weight: 900;
-      letter-spacing: 0.1em;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 40%, #f093fb 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-shadow: none;
-      animation: pulse 3s ease-in-out infinite;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
     }
 
-    .subtitle {
-      margin-top: 1rem;
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--blue-dark);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--white);
+      color: var(--white);
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--blue-dark);
+    }
+
+    /* ===== 統計セクション ===== */
+    .stats {
+      background: var(--gray-light);
+      padding: 3rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item .num {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+    }
+
+    .stat-item .label {
       font-size: 0.9rem;
-      color: #555;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-top: 0.3rem;
     }
 
-    .glow-ring {
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      background: linear-gradient(#0a0a0a, #0a0a0a) padding-box,
-                  linear-gradient(135deg, #667eea, #f093fb) border-box;
+    /* ===== セクション共通 ===== */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-mid);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    /* ===== サービスカード ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--blue-pale);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 87, 184, 0.12);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-pale);
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--text-mid);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    /* ===== 特徴セクション ===== */
+    .features-wrap {
+      background: var(--gray-light);
+      padding: 5rem 2rem;
+    }
+
+    .features {
+      max-width: 1100px;
       margin: 0 auto;
-      box-shadow: 0 0 60px rgba(102, 126, 234, 0.3), 0 0 120px rgba(240, 147, 251, 0.1);
-      animation: rotate-glow 6s linear infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.75; }
+    .feature-row {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
     }
 
-    @keyframes rotate-glow {
-      0% { box-shadow: 0 0 60px rgba(102, 126, 234, 0.3), 0 0 120px rgba(240, 147, 251, 0.1); }
-      50% { box-shadow: 0 0 80px rgba(240, 147, 251, 0.4), 0 0 160px rgba(102, 126, 234, 0.15); }
-      100% { box-shadow: 0 0 60px rgba(102, 126, 234, 0.3), 0 0 120px rgba(240, 147, 251, 0.1); }
+    .feature-row:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .feature-text {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .feature-text h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 1rem;
+    }
+
+    .feature-text p {
+      color: var(--text-mid);
+      line-height: 1.8;
+      font-size: 0.97rem;
+    }
+
+    .feature-img {
+      flex: 1;
+      min-width: 260px;
+      height: 220px;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-light));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 4rem;
+      box-shadow: 0 8px 32px rgba(0, 87, 184, 0.2);
+    }
+
+    /* ===== 料金プラン ===== */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .plan {
+      border: 2px solid var(--blue-pale);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .plan.featured {
+      border-color: var(--blue-mid);
+      background: linear-gradient(180deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      transform: scale(1.04);
+    }
+
+    .plan h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--blue-dark);
+    }
+
+    .plan.featured h3 {
+      color: var(--white);
+    }
+
+    .plan .price {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .plan.featured .price {
+      color: var(--white);
+    }
+
+    .plan .per {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      margin-bottom: 1.5rem;
+    }
+
+    .plan.featured .per {
+      color: rgba(255,255,255,0.75);
+    }
+
+    .plan ul {
+      list-style: none;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .plan ul li {
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      color: var(--text-mid);
+    }
+
+    .plan.featured ul li {
+      color: rgba(255,255,255,0.9);
+    }
+
+    .plan ul li::before {
+      content: '✓ ';
+      color: var(--blue-mid);
+      font-weight: 700;
+    }
+
+    .plan.featured ul li::before {
+      color: #7dd3fc;
+    }
+
+    .btn-blue {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      background: var(--blue-mid);
+      color: white;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-dark);
+    }
+
+    .plan.featured .btn-blue {
+      background: white;
+      color: var(--blue-dark);
+    }
+
+    /* ===== お客様の声 ===== */
+    .testimonials-wrap {
+      background: var(--blue-dark);
+      padding: 5rem 2rem;
+      color: white;
+    }
+
+    .testimonials {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .testimonials .section-title {
+      color: white;
+    }
+
+    .testimonials .section-sub {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .testimonial-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .testimonial p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial .author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue-pale));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--blue-dark);
+      font-size: 1rem;
+    }
+
+    .author-info .name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .author-info .role {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ===== FAQ ===== */
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--blue-pale);
+      padding: 1.5rem 0;
+    }
+
+    .faq-item h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .faq-item p {
+      color: var(--text-mid);
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+
+    /* ===== CTAバナー ===== */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--blue-mid) 0%, var(--blue-dark) 100%);
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .cta-banner h2 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .cta-banner p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ===== フッター ===== */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 2rem;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: white;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="glow-ring">
-      <div>
-        <h1>これはテストです</h1>
-        <p class="subtitle">Hello, World</p>
+
+  <!-- ナビゲーション -->
+  <nav>
+    <div class="logo">Blue<span>Wave</span></div>
+    <ul>
+      <li><a href="#">サービス</a></li>
+      <li><a href="#">料金</a></li>
+      <li><a href="#">事例</a></li>
+      <li><a href="#">お問い合わせ</a></li>
+    </ul>
+  </nav>
+
+  <!-- ヒーロー -->
+  <div class="hero">
+    <h1>次世代の<br>デジタル体験を。</h1>
+    <p>BlueWaveは、あなたのビジネスをデジタルの波に乗せるための、クラウドソリューションを提供します。</p>
+    <a href="#" class="btn btn-white">無料で始める</a>
+    <a href="#" class="btn btn-outline">詳しく見る</a>
+  </div>
+
+  <!-- 統計 -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="num">12,500+</div>
+      <div class="label">導入企業数</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">99.9%</div>
+      <div class="label">稼働率 SLA</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">48h</div>
+      <div class="label">平均導入時間</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">4.9★</div>
+      <div class="label">顧客満足度</div>
+    </div>
+  </div>
+
+  <!-- サービス -->
+  <section>
+    <h2 class="section-title">提供サービス</h2>
+    <p class="section-sub">業種・規模を問わず対応できる、幅広いソリューションを揃えています。</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">☁️</div>
+        <h3>クラウドインフラ</h3>
+        <p>スケーラブルで安全なクラウド基盤を構築。コスト最適化からセキュリティ設計まで、一括でサポートします。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>データ分析</h3>
+        <p>リアルタイムダッシュボードとAI分析で、ビジネスインサイトを即座に可視化。意思決定を加速します。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>セキュリティ</h3>
+        <p>ゼロトラストアーキテクチャと24時間監視で、あらゆるサイバー脅威から企業資産を守ります。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>AI自動化</h3>
+        <p>反復業務をAIで自動化。人材リソースをより創造的な業務へ集中させ、生産性を最大化します。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>モバイルアプリ</h3>
+        <p>iOS・Android両対応のネイティブアプリ開発。UXにこだわった設計で、ユーザーの定着率を高めます。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>グローバル展開</h3>
+        <p>世界30拠点のエッジノードで、どの地域でも低遅延・高品質なサービス提供を実現します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特徴 -->
+  <div class="features-wrap">
+    <div class="features">
+      <h2 class="section-title">選ばれる理由</h2>
+      <p class="section-sub">他社との違いをご確認ください。</p>
+
+      <div class="feature-row">
+        <div class="feature-text">
+          <h3>設定不要で即日稼働</h3>
+          <p>複雑なインフラ設定は一切不要。アカウントを作成するだけで、すぐにサービスの利用を開始できます。初期導入コストを大幅に削減し、最短48時間以内の本番稼働を実現します。</p>
+        </div>
+        <div class="feature-img">🚀</div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-text">
+          <h3>柔軟なスケーリング</h3>
+          <p>トラフィックの増減に応じて自動でリソースを調整。急なアクセス集中でもダウンタイムゼロで対応します。使った分だけ課金されるため、無駄なコストが発生しません。</p>
+        </div>
+        <div class="feature-img">📈</div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-text">
+          <h3>専任サポートチーム</h3>
+          <p>プランに関わらず、すべてのお客様に専任のカスタマーサクセスマネージャーをアサイン。技術的な問題から戦略的なアドバイスまで、いつでもご相談いただけます。</p>
+        </div>
+        <div class="feature-img">🤝</div>
       </div>
     </div>
   </div>
+
+  <!-- 料金プラン -->
+  <section>
+    <h2 class="section-title">料金プラン</h2>
+    <p class="section-sub">すべてのプランで14日間の無料トライアルをご利用いただけます。</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>スターター</h3>
+        <div class="price">¥2,980</div>
+        <div class="per">/ 月（税抜）</div>
+        <ul>
+          <li>ユーザー数 5名まで</li>
+          <li>ストレージ 10GB</li>
+          <li>基本分析レポート</li>
+          <li>メールサポート</li>
+        </ul>
+        <a href="#" class="btn-blue">試してみる</a>
+      </div>
+      <div class="plan featured">
+        <h3>ビジネス</h3>
+        <div class="price">¥9,800</div>
+        <div class="per">/ 月（税抜）</div>
+        <ul>
+          <li>ユーザー数 50名まで</li>
+          <li>ストレージ 100GB</li>
+          <li>高度な分析・AI機能</li>
+          <li>優先チャットサポート</li>
+          <li>カスタムドメイン</li>
+        </ul>
+        <a href="#" class="btn-blue">今すぐ始める</a>
+      </div>
+      <div class="plan">
+        <h3>エンタープライズ</h3>
+        <div class="price">要相談</div>
+        <div class="per">大規模・カスタム対応</div>
+        <ul>
+          <li>ユーザー数 無制限</li>
+          <li>ストレージ 無制限</li>
+          <li>専任担当者アサイン</li>
+          <li>SLA 99.99%保証</li>
+          <li>オンサイト導入支援</li>
+        </ul>
+        <a href="#" class="btn-blue">お問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- お客様の声 -->
+  <div class="testimonials-wrap">
+    <div class="testimonials">
+      <h2 class="section-title">お客様の声</h2>
+      <p class="section-sub">BlueWaveをご利用いただいている企業様からの声をご紹介します。</p>
+      <div class="testimonial-cards">
+        <div class="testimonial">
+          <p>「導入前と比べてインフラコストが40%削減されました。サポートも迅速で、運用チームの負担が大幅に減っています。」</p>
+          <div class="author">
+            <div class="avatar">田</div>
+            <div class="author-info">
+              <div class="name">田中 一郎</div>
+              <div class="role">CTO / 株式会社テックフォワード</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <p>「データ分析機能が特に優秀で、以前は週次だったレポートがリアルタイムで確認できるようになりました。意思決定のスピードが格段に上がりました。」</p>
+          <div class="author">
+            <div class="avatar">佐</div>
+            <div class="author-info">
+              <div class="name">佐藤 美咲</div>
+              <div class="role">マーケティング部長 / ブランドコア株式会社</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <p>「セキュリティ要件が厳しい金融業界でも安心して使えます。コンプライアンス対応まで一緒にサポートしてもらえたのが助かりました。」</p>
+          <div class="author">
+            <div class="avatar">山</div>
+            <div class="author-info">
+              <div class="name">山本 健二</div>
+              <div class="role">情報システム部 / フィナンシャルネクスト</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section>
+    <h2 class="section-title">よくある質問</h2>
+    <p class="section-sub">ご不明な点はこちらをご確認ください。</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h4>無料トライアル期間中にクレジットカードは必要ですか？</h4>
+        <p>いいえ。14日間の無料トライアルはクレジットカード不要でご利用いただけます。トライアル終了後に継続される場合のみ、お支払い情報の登録が必要です。</p>
+      </div>
+      <div class="faq-item">
+        <h4>既存のシステムからのデータ移行はできますか？</h4>
+        <p>はい。専任の移行サポートチームが、既存データの安全な移行をフルサポートします。主要なクラウドプロバイダーおよびオンプレミス環境からの移行実績が豊富にあります。</p>
+      </div>
+      <div class="faq-item">
+        <h4>契約期間の縛りはありますか？</h4>
+        <p>月額プランはいつでもキャンセル可能です。年間プランでは月額比20%割引が適用されます。いずれの場合も、解約違約金は発生しません。</p>
+      </div>
+      <div class="faq-item">
+        <h4>データはどこに保存されますか？</h4>
+        <p>デフォルトでは東京リージョンに保存されます。エンタープライズプランでは保存リージョンのカスタマイズや、マルチリージョン冗長化が選択可能です。</p>
+      </div>
+      <div class="faq-item">
+        <h4>APIでの外部連携はできますか？</h4>
+        <p>RESTおよびGraphQL APIを標準提供しています。Slack、Salesforce、Notionなど100以上の主要ツールとのインテグレーションも利用可能です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTAバナー -->
+  <div class="cta-banner">
+    <h2>今すぐ始めてみませんか？</h2>
+    <p>クレジットカード不要。14日間、すべての機能を無料でお試しいただけます。</p>
+    <a href="#" class="btn btn-white">無料トライアルを開始する</a>
+  </div>
+
+  <!-- フッター -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">利用規約</a>
+      <a href="#">セキュリティ</a>
+      <a href="#">会社概要</a>
+      <a href="#">採用情報</a>
+    </div>
+    <p>© 2026 BlueWave Inc. All rights reserved.</p>
+  </footer>
+
 </body>
 </html>
